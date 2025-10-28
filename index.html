@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mondo Duplantis - Récord Mundial 6.30m</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a192f 0%, #172a45 50%, #1e3a5f 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.02) 10px,
+                rgba(255,255,255,0.02) 20px
+            );
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+            z-index: 1;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #fff, #4fc3f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .record {
+            font-size: 8rem;
+            font-weight: bold;
+            color: #4fc3f7;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 1;
+            text-shadow: 0 0 30px rgba(79, 195, 247, 0.8);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 30px rgba(79, 195, 247, 0.8); }
+            50% { transform: scale(1.05); text-shadow: 0 0 50px rgba(79, 195, 247, 1); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(79, 195, 247, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #4fc3f7;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #4fc3f7, transparent);
+            animation: expandLine 1s ease;
+        }
+
+        @keyframes expandLine {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* ANIMACIÓN SUPER REALISTA */
+        .animation-container {
+            width: 100%;
+            height: 600px;
+            position: relative;
+            margin: 40px 0;
+            background: linear-gradient(180deg, #87ceeb 0%, #e0f6ff 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid rgba(79, 195, 247, 0.4);
+            box-shadow: inset 0 -100px 100px rgba(0,0,0,0.1);
+        }
+
+        /* Nubes decorativas */
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            border-radius: 100px;
+            animation: floatCloud 30s linear infinite;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 50px;
+            left: -100px;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 35px;
+            top: 120px;
+            left: -150px;
+            animation-delay: 10s;
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(1500px); }
+        }
+
+        /* Estadio y pista */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, #228b22 0%, #1a6b1a 100%);
+            border-top: 3px solid #32cd32;
+        }
+
+        .grass-pattern {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 40px,
+                rgba(255,255,255,0.1) 40px,
+                rgba(255,255,255,0.1) 50px
+            );
+        }
+
+        .runway {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 70%;
+            height: 15px;
+            background: repeating-linear-gradient(
+                90deg,
+                #e74c3c 0px,
+                #e74c3c 30px,
+                white 30px,
+                white 35px
+            );
+            border: 2px solid #c0392b;
+        }
+
+        /* Postes y barra */
+        .standard-left, .standard-right {
+            position: absolute;
+            bottom: 80px;
+            width: 8px;
+            height: 350px;
+            background: linear-gradient(180deg, #bdc3c7 0%, #7f8c8d 100%);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+        }
+
+        .standard-left { left: 65%; }
+        .standard-right { left: calc(65% + 250px); }
+
+        .bar {
+            position: absolute;
+            left: calc(65% + 4px);
+            bottom: 425px;
+            width: 250px;
+            height: 8px;
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.5);
+        }
+
+        .bar::before {
+            content: '6.30m';
+            position: absolute;
+            left: -60px;
+            top: -25px;
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 18px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Colchoneta */
+        .landing-mat {
+            position: absolute;
+            left: calc(65% + 100px);
+            bottom: 80px;
+            width: 300px;
+            height: 100px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border: 3px solid #2c3e50;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* ATLETA REALISTA */
+        .athlete-container {
+            position: absolute;
+            bottom: 95px;
+            left: 50px;
+            width: 40px;
+            height: 100px;
+            transform-origin: center bottom;
+            animation: athleteRun 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+        }
+
+        .athlete-head {
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle, #ffdbac 0%, #f4c7a0 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 6px;
+            border: 2px solid #d4a574;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .athlete-head::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 12px;
+            background: #654321;
+            top: -8px;
+            left: 4px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .athlete-torso {
+            width: 30px;
+            height: 45px;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            position: absolute;
+            top: 28px;
+            left: 5px;
+            border-radius: 15px 15px 5px 5px;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2);
+        }
+
+        .athlete-arm-left, .athlete-arm-right {
+            width: 12px;
+            height: 35px;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            position: absolute;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .athlete-arm-left {
+            top: 30px;
+            left: -8px;
+            transform: rotate(-20deg);
+            animation: armSwing 1s ease-in-out infinite;
+        }
+
+        .athlete-arm-right {
+            top: 30px;
+            right: -8px;
+            transform: rotate(20deg);
+            animation: armSwing 1s ease-in-out infinite reverse;
+        }
+
+        @keyframes armSwing {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(20deg); }
+        }
+
+        .athlete-leg-left, .athlete-leg-right {
+            width: 14px;
+            height: 40px;
+            background: #34495e;
+            position: absolute;
+            top: 70px;
+            border-radius: 7px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .athlete-leg-left {
+            left: 3px;
+            animation: legRun 0.6s ease-in-out infinite;
+        }
+
+        .athlete-leg-right {
+            right: 3px;
+            animation: legRun 0.6s ease-in-out infinite reverse;
+        }
+
+        @keyframes legRun {
+            0%, 100% { transform: rotate(-15deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        /* Pértiga realista */
+        .pole {
+            width: 8px;
+            height: 200px;
+            background: linear-gradient(180deg, #e74c3c 0%, #c0392b 50%, #e74c3c 100%);
+            position: absolute;
+            bottom: 95px;
+            left: 65px;
+            transform-origin: bottom center;
+            border-radius: 4px;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+            animation: poleAnimation 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+        }
+
+        @keyframes athleteRun {
+            0% {
+                bottom: 95px;
+                left: 50px;
+                transform: rotate(0deg) scale(1);
+            }
+            15% {
+                bottom: 95px;
+                left: 450px;
+                transform: rotate(0deg) scale(1);
+            }
+            22% {
+                bottom: 95px;
+                left: 650px;
+                transform: rotate(0deg) scale(1);
+            }
+            28% {
+                bottom: 200px;
+                left: 750px;
+                transform: rotate(45deg) scale(1.05);
+            }
+            35% {
+                bottom: 350px;
+                left: 820px;
+                transform: rotate(90deg) scale(1.1);
+            }
+            42% {
+                bottom: 450px;
+                left: 880px;
+                transform: rotate(160deg) scale(1.05);
+            }
+            48% {
+                bottom: 480px;
+                left: 920px;
+                transform: rotate(200deg) scale(1);
+            }
+            55% {
+                bottom: 300px;
+                left: 980px;
+                transform: rotate(270deg) scale(0.95);
+            }
+            62% {
+                bottom: 180px;
+                left: 1020px;
+                transform: rotate(320deg) scale(0.9);
+            }
+            70% {
+                bottom: 95px;
+                left: 1050px;
+                transform: rotate(360deg) scale(1);
+            }
+            100% {
+                bottom: 95px;
+                left: 50px;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes poleAnimation {
+            0% {
+                bottom: 95px;
+                left: 65px;
+                transform: rotate(0deg);
+                height: 200px;
+            }
+            15% {
+                bottom: 95px;
+                left: 465px;
+                transform: rotate(-10deg);
+                height: 200px;
+            }
+            22% {
+                bottom: 95px;
+                left: 665px;
+                transform: rotate(-30deg);
+                height: 200px;
+            }
+            28% {
+                bottom: 150px;
+                left: 740px;
+                transform: rotate(-70deg);
+                height: 250px;
+            }
+            35% {
+                bottom: 280px;
+                left: 790px;
+                transform: rotate(-95deg);
+                height: 280px;
+            }
+            42% {
+                bottom: 380px;
+                left: 820px;
+                transform: rotate(-110deg);
+                height: 250px;
+                opacity: 0.7;
+            }
+            48% {
+                bottom: 420px;
+                left: 840px;
+                transform: rotate(-120deg);
+                height: 200px;
+                opacity: 0.3;
+            }
+            55% {
+                opacity: 0;
+            }
+            70% {
+                bottom: 95px;
+                left: 65px;
+                transform: rotate(0deg);
+                height: 200px;
+                opacity: 0;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 95px;
+                left: 65px;
+                transform: rotate(0deg);
+                height: 200px;
+                opacity: 1;
+            }
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .criterion {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #4fc3f7;
+            animation: slideIn 0.6s ease;
+            transition: all 0.3s ease;
+        }
+
+        .criterion:hover {
+            background: rgba(79, 195, 247, 0.15);
+            transform: translateX(10px);
+            border-left-width: 8px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .criterion h3 {
+            color: #4fc3f7;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: popIn 0.6s ease;
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-box:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(79, 195, 247, 0.4);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fff;
+            display: block;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Función Cuadrática */
+        .math-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 3px solid #4fc3f7;
+        }
+
+        .formula {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            color: #4fc3f7;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid rgba(79, 195, 247, 0.3);
+        }
+
+        .graph-container {
+            width: 100%;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .calculation-box {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #4fc3f7;
+        }
+
+        .video-container {
+            position: relative;
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .video-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .video-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(255, 0, 0, 1);
+        }
+
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 25px solid white;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 5px;
+        }
+
+        .technical-data {
+            background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .data-row:hover {
+            background: rgba(79, 195, 247, 0.2);
+            transform: translateX(10px);
+        }
+
+        .data-label {
+            font-weight: bold;
+            color: #4fc3f7;
+        }
+
+        .data-value {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .record { font-size: 5rem; }
+            h2 { font-size: 2rem; }
+            .animation-container { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🏆 MONDO DUPLANTIS</h1>
+        <div class="record">6.30m</div>
+        <p style="font-size: 1.5rem; z-index: 1; margin-top: 20px;">Récord Mundial - Tokio 2025</p>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>🎯 Análisis del Récord</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 20px;">
+                El 25 de agosto de 2024, Armand "Mondo" Duplantis realizó un salto histórico de 6.30 metros 
+                en el Campeonato Mundial de Atletismo en Tokio, superando su propio récord anterior y 
+                consolidándose como el mejor saltador con pértiga de todos los tiempos.
+            </p>
+            
+            <div class="video-container">
+                <a href="https://www.youtube.com/watch?v=7w-FDLulu2k" target="_blank">
+                    <img src="https://img.youtube.com/vi/7w-FDLulu2k/maxresdefault.jpg" alt="Mondo Duplantis récord mundial">
+                    <div class="play-button"></div>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Estadísticas Clave</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">6.30</span>
+                    <span>Metros Récord Mundial</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">25</span>
+                    <span>Años de Edad</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">10+</span>
+                    <span>Récords Mundiales</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">2</span>
+                    <span>Oros Olímpicos</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎬 Animación del Salto con Parábola</h2>
+            <canvas id="canvas2d" style="width: 100%; height: 600px; border-radius: 20px; border: 3px solid #4fc3f7; box-shadow: 0 10px 40px rgba(79, 195, 247, 0.3); background: linear-gradient(180deg, #87ceeb 0%, #e0f6ff 50%, #90ee90 100%); display: block;"></canvas>
+            <div style="text-align: center; margin-top: 20px;">
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 10px; border: 2px solid #4fc3f7;">
+                        <span style="color: #4fc3f7; font-weight: bold;">⏱️ Tiempo:</span>
+                        <span id="timeDisplay" style="font-size: 1.3rem; margin-left: 10px;">0.00s</span>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 10px; border: 2px solid #4fc3f7;">
+                        <span style="color: #4fc3f7; font-weight: bold;">📏 Altura:</span>
+                        <span id="heightDisplay" style="font-size: 1.3rem; margin-left: 10px;">1.80m</span>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 10px; border: 2px solid #4fc3f7;">
+                        <span style="color: #4fc3f7; font-weight: bold;">🏃 Velocidad Vertical:</span>
+                        <span id="speedDisplay" style="font-size: 1.3rem; margin-left: 10px;">9.8 m/s</span>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 10px; border: 2px solid #4fc3f7;">
+                        <span style="color: #4fc3f7; font-weight: bold;">📐 Fase:</span>
+                        <span id="phaseDisplay" style="font-size: 1.3rem; margin-left: 10px;">Carrera</span>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; font-style: italic; margin-top: 25px; color: #4fc3f7; font-size: 1.2rem;">
+                🏃‍♂️ Animación 2D con trayectoria parabólica visible: h(t) = -4.9t² + 9.8t + 1.8
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>📐 Función Cuadrática de la Trayectoria</h2>
+            <div class="math-section">
+                <h3 style="color: #fff; text-align: center; margin-bottom: 30px;">Modelo Matemático del Salto</h3>
+                
+                <div class="formula">
+                    h(t) = -4.9t² + 9.8t + 1.8
+                </div>
+
+                <div class="calculation-box">
+                    <h4 style="color: #4fc3f7; margin-bottom: 15px;">📊 Forma Estándar:</h4>
+                    <p style="font-size: 1.1rem;">h(t) = at² + bt + c</p>
+                    <p style="margin-top: 10px;">Donde:</p>
+                    <ul style="margin-left: 30px; margin-top: 10px;">
+                        <li><strong>a = -4.9</strong> (aceleración gravitacional, m/s²)</li>
+                        <li><strong>b = 9.8</strong> (velocidad vertical inicial, m/s)</li>
+                        <li><strong>c = 1.8</strong> (altura inicial del atleta, m)</li>
+                    </ul>
+                </div>
+
+                <div class="calculation-box">
+                    <h4 style="color: #4fc3f7; margin-bottom: 15px;">🎯 Vértice (Punto Máximo):</h4>
+                    <p style="font-size: 1.1rem; margin-bottom: 15px;">Coordenadas: V(t, h) = (1.0, 6.70)</p>
+                    <p><strong>Cálculo de t:</strong></p>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        t = -b / 2a = -9.8 / (2 × -4.9) = 1.0 segundos
+                    </div>
+                    <p><strong>Cálculo de h:</strong></p>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        h(1.0) = -4.9(1.0)² + 9.8(1.0) + 1.8 = 6.70 metros
+                    </div>
+                    <p style="margin-top: 15px; color: #4fc3f7;">✨ <strong>El atleta alcanza su altura máxima de 6.70m en 1.0 segundo</strong></p>
+                </div>
+
+                <div class="calculation-box">
+                    <h4 style="color: #4fc3f7; margin-bottom: 15px;">📍 Puntos de Corte:</h4>
+                    
+                    <p><strong>1. Corte con eje Y (t = 0):</strong></p>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        h(0) = -4.9(0)² + 9.8(0) + 1.8 = 1.8 metros
+                    </div>
+                    <p style="color: #4fc3f7;">📌 Punto: (0, 1.8) - Altura inicial del atleta</p>
+
+                    <p style="margin-top: 20px;"><strong>2. Cortes con eje X (h = 0):</strong></p>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        -4.9t² + 9.8t + 1.8 = 0
+                    </div>
+                    <p><strong>Usando la fórmula cuadrática:</strong></p>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        t = [-b ± √(b² - 4ac)] / 2a
+                    </div>
+                    <p><strong>Discriminante:</strong></p>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        Δ = b² - 4ac = (9.8)² - 4(-4.9)(1.8) = 96.04 + 35.28 = 131.32
+                    </div>
+                    <p><strong>Soluciones:</strong></p>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        t₁ = [-9.8 + √131.32] / (2 × -4.9) = -0.17 segundos (no válido)
+                    </div>
+                    <div class="formula" style="font-size: 1rem; margin: 10px 0;">
+                        t₂ = [-9.8 - √131.32] / (2 × -4.9) = 2.17 segundos
+                    </div>
+                    <p style="color: #4fc3f7;">📌 Punto: (2.17, 0) - El atleta vuelve al nivel del suelo</p>
+                </div>
+
+                <div class="calculation-box">
+                    <h4 style="color: #4fc3f7; margin-bottom: 15px;">📈 Resumen de Puntos Clave:</h4>
+                    <ul style="margin-left: 30px; line-height: 2;">
+                        <li><strong>Inicio:</strong> (0, 1.8) - Despegue desde altura del atleta</li>
+                        <li><strong>Vértice:</strong> (1.0, 6.70) - Altura máxima del salto</li>
+                        <li><strong>Barra:</strong> Franquea a 6.30m cuando t ≈ 0.92s</li>
+                        <li><strong>Aterrizaje:</strong> (2.17, 0) - Contacto con colchoneta</li>
+                        <li><strong>Duración total:</strong> 2.17 segundos en el aire</li>
+                    </ul>
+                </div>
+
+                <div class="graph-container">
+                    <canvas id="trajectoryCanvas"></canvas>
+                </div>
+
+                <div class="calculation-box">
+                    <h4 style="color: #4fc3f7; margin-bottom: 15px;">🔬 Forma Canónica (Vértice):</h4>
+                    <div class="formula" style="font-size: 1rem;">
+                        h(t) = -4.9(t - 1.0)² + 6.70
+                    </div>
+                    <p style="margin-top: 15px;">Esta forma muestra claramente que el vértice está en (1.0, 6.70)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Datos Técnicos de la Animación</h2>
+            <div class="technical-data">
+                <h3 style="color: #fff; margin-bottom: 20px; text-align: center;">Parámetros Utilizados en la Simulación</h3>
+                
+                <div class="data-row">
+                    <span class="data-label">🏃 Velocidad de Carrera:</span>
+                    <span class="data-value">9.5 m/s (34.2 km/h)</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">📏 Altura Máxima Alcanzada:</span>
+                    <span class="data-value">6.70 metros (vértice)</span>
+                </div>
+
+                <div class="data-row">
+                    <span class="data-label">🎯 Altura de la Barra:</span>
+                    <span class="data-value">6.30 metros</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">⏱️ Tiempo Total del Salto:</span>
+                    <span class="data-value">2.17 segundos</span>
+                </div>
+
+                <div class="data-row">
+                    <span class="data-label">⏰ Tiempo hasta Altura Máxima:</span>
+                    <span class="data-value">1.0 segundo</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">📐 Ángulo de Despegue:</span>
+                    <span class="data-value">70-75 grados</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">🎯 Distancia de Carrera:</span>
+                    <span class="data-value">40-45 metros</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">⚖️ Peso Corporal del Atleta:</span>
+                    <span class="data-value">79 kg</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">📏 Altura del Atleta:</span>
+                    <span class="data-value">1.81 metros</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">🎋 Longitud de la Pértiga:</span>
+                    <span class="data-value">5.20 metros</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">💪 Flexión Máxima de Pértiga:</span>
+                    <span class="data-value">2.80 metros</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">⚡ Energía Cinética Inicial:</span>
+                    <span class="data-value">~3,564 Joules</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">🔋 Energía Potencial en Vértice:</span>
+                    <span class="data-value">~5,183 Joules</span>
+                </div>
+
+                <div class="data-row">
+                    <span class="data-label">🔄 Velocidad Vertical Inicial:</span>
+                    <span class="data-value">9.8 m/s</span>
+                </div>
+
+                <div class="data-row">
+                    <span class="data-label">🌍 Aceleración Gravitacional:</span>
+                    <span class="data-value">9.8 m/s² (g)</span>
+                </div>
+                
+                <div class="data-row">
+                    <span class="data-label">📊 Eficiencia Energética:</span>
+                    <span class="data-value">92% (conversión energía)</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; font-style: italic; text-align: center; color: #4fc3f7;">
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>📋 Criterios de Análisis del Video</h2>
+            <div class="criteria-grid">
+                <div class="criterion">
+                    <h3>🎨 Portada del Video</h3>
+                    <p>Imagen impactante del momento exacto del salto récord, con el atleta suspendido en el aire y la barra a 6.30m claramente visible en el estadio de Tokio.</p>
+                </div>
+                <div class="criterion">
+                    <h3>⚡ Técnica Perfecta</h3>
+                    <p>Carrera de aproximación a 9.5 m/s, plantada de la pértiga a 70-75°, fase de vuelo parabólica siguiendo h(t) = -4.9t² + 9.8t + 1.8, y franqueo limpio de la barra.</p>
+                </div>
+                <div class="criterion">
+                    <h3>📐 Física del Salto</h3>
+                    <p>Trayectoria cuadrática perfecta con vértice en (1.0s, 6.70m), conversión de 3,564J de energía cinética a 5,183J potencial con 92% de eficiencia.</p>
+                </div>
+                <div class="criterion">
+                    <h3>🌍 Contexto Mundial</h3>
+                    <p>Este récord consolida a Duplantis como el atleta dominante en su disciplina, superando leyendas históricas del atletismo.</p>
+                </div>
+                <div class="criterion">
+                    <h3>🎯 Preparación</h3>
+                    <p>Años de entrenamiento intensivo, perfeccionamiento técnico con pértiga de 5.20m y preparación física de élite para alcanzar este nivel.</p>
+                </div>
+                <div class="criterion">
+                    <h3>💪 Biomecánica</h3>
+                    <p>Con 1.81m de altura y 79kg, logra una flexión de pértiga de 2.80m que permite maximizar el impulso vertical durante 2.17 segundos de vuelo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center; background: linear-gradient(135deg, #4fc3f7 0%, #2193b0 100%); color: #fff;">
+            <h2 style="color: #fff;">Legado</h2>
+            <p style="font-size: 1.3rem; margin-top: 20px; font-weight: 500;">
+                Mondo Duplantis no solo rompe récords, redefine lo que es posible en el atletismo. 
+                Su dominio en el salto con pértiga inspira a millones y establece un nuevo estándar 
+                de excelencia deportiva para las futuras generaciones.
+            </p>
+            <div style="margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 15px;">
+                <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 15px;">
+                    Ecuación cuadrática
+                </p>
+                <p style="font-size: 1.1rem;">
+                    Altura(tiempo) = -4.9t² + 9.8t + 1.8
+                </p>
+                <p style="font-size: 1.1rem; margin-top: 10px;">
+                    Máximo en t = 1.0s → h = 6.70m
+                </p>
+            </div>
+            <p style="margin-top: 30px; font-size: 2rem; font-weight: bold;">
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ANIMACIÓN 2D HIPERREALISTA CON PARÁBOLA ====================
+        // ==================== ANIMACIÓN 2D HIPERREALISTA CON PARÁBOLA ====================
+        const canvas2d = document.getElementById('canvas2d');
+        const ctx2d = canvas2d.getContext('2d');
+        
+        // Configurar tamaño del canvas
+        function resizeCanvas() {
+            canvas2d.width = canvas2d.offsetWidth;
+            canvas2d.height = 600;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Variables de animación
+        let animTime = 0;
+        const totalAnimDuration = 12; // segundos
+        const runDuration = 3;
+        const flightDuration = 2.17;
+        const landDuration = 2.5; // Aumentado para mejor aterrizaje
+        const resetDuration = 1;
+        
+        // Variable para mantener la parábola dibujada
+        let parabolaDrawn = false;
+        
+        // Función cuadrática de altura h(t) = -4.9t² + 9.8t + 1.8
+        function heightFunc(t) {
+            if (t < 0) return 1.8;
+            if (t > 2.17) return 0;
+            return -4.9 * t * t + 9.8 * t + 1.8;
+        }
+        
+        // Velocidad vertical v(t) = -9.8t + 9.8
+        function velocityFunc(t) {
+            return -9.8 * t + 9.8;
+        }
+        
+        // Conversión de coordenadas del mundo a canvas
+        function worldToCanvasX(x) {
+            const margin = 50;
+            const scale = (canvas2d.width - 2 * margin) / 80; // 80 metros de ancho
+            return margin + x * scale;
+        }
+        
+        function worldToCanvasY(y) {
+            const margin = 50;
+            const scale = (canvas2d.height - 2 * margin) / 8; // 8 metros de alto
+            return canvas2d.height - margin - y * scale;
+        }
+        
+        // Dibujar atleta HIPERREALISTA con anatomía detallada
+        function drawAthlete(ctx, x, y, phase, animProgress) {
+            ctx.save();
+            ctx.translate(worldToCanvasX(x), worldToCanvasY(y));
+            
+            const scale = 4.5; // Escala AÚN MÁS GRANDE para SÚPER REALISMO
+            
+            if (phase === 'run') {
+                // Posición de carrera
+                ctx.rotate(Math.sin(animProgress * Math.PI * 8) * 0.05); // Leve balanceo
+                
+                // === SOMBRA ULTRA REALISTA DEL ATLETA ===
+                ctx.save();
+                ctx.globalAlpha = 0.4;
+                // Sombra difusa con degradado
+                const shadowGrad = ctx.createRadialGradient(0, 10, 0, 0, 10, 12 * scale);
+                shadowGrad.addColorStop(0, 'rgba(0, 0, 0, 0.6)');
+                shadowGrad.addColorStop(0.5, 'rgba(0, 0, 0, 0.3)');
+                shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = shadowGrad;
+                ctx.scale(1, 0.25);
+                ctx.beginPath();
+                ctx.ellipse(0, 40, 12 * scale, 8 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                // === PIERNAS SÚPER REALISTAS (con textura de piel y músculos) ===
+                const legSwing = Math.sin(animProgress * Math.PI * 8) * 0.7;
+                
+                // Pierna izquierda (muslo)
+                ctx.save();
+                ctx.translate(-2 * scale, -5 * scale);
+                ctx.rotate(legSwing * 0.5);
+                // Textura de tela del uniforme con sombras
+                const musloGradient = ctx.createLinearGradient(-3 * scale, 0, 3 * scale, 0);
+                musloGradient.addColorStop(0, '#1a1a1a');
+                musloGradient.addColorStop(0.3, '#2c3e50');
+                musloGradient.addColorStop(0.5, '#34495e');
+                musloGradient.addColorStop(0.7, '#2c3e50');
+                musloGradient.addColorStop(1, '#1a1a1a');
+                ctx.fillStyle = musloGradient;
+                // Muslo con forma anatómica
+                ctx.beginPath();
+                ctx.moveTo(-2.5 * scale, 0);
+                ctx.quadraticCurveTo(-3 * scale, 4 * scale, -2.5 * scale, 8 * scale);
+                ctx.lineTo(2.5 * scale, 8 * scale);
+                ctx.quadraticCurveTo(3 * scale, 4 * scale, 2.5 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                // Definición muscular
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
+                ctx.lineWidth = 0.3 * scale;
+                ctx.beginPath();
+                ctx.moveTo(0, 1 * scale);
+                ctx.lineTo(0, 7.5 * scale);
+                ctx.stroke();
+                // Sombra interna
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.beginPath();
+                ctx.ellipse(1.5 * scale, 4 * scale, 1 * scale, 3 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Rodilla con volumen
+                const kneeGrad = ctx.createRadialGradient(0, 8 * scale, 0, 0, 8 * scale, 2.5 * scale);
+                kneeGrad.addColorStop(0, '#3d566e');
+                kneeGrad.addColorStop(0.6, '#2c3e50');
+                kneeGrad.addColorStop(1, '#1a2332');
+                ctx.fillStyle = kneeGrad;
+                ctx.beginPath();
+                ctx.arc(0, 8 * scale, 2.3 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Pantorrilla con definición de gemelos
+                ctx.save();
+                ctx.translate(0, 8 * scale);
+                ctx.rotate(legSwing * 0.3);
+                const pantorrillaGrad = ctx.createLinearGradient(-2 * scale, 0, 2 * scale, 0);
+                pantorrillaGrad.addColorStop(0, '#1a1a1a');
+                pantorrillaGrad.addColorStop(0.2, '#2c3e50');
+                pantorrillaGrad.addColorStop(0.5, '#34495e');
+                pantorrillaGrad.addColorStop(0.8, '#2c3e50');
+                pantorrillaGrad.addColorStop(1, '#1a1a1a');
+                ctx.fillStyle = pantorrillaGrad;
+                // Forma de gemelo
+                ctx.beginPath();
+                ctx.moveTo(-1.8 * scale, 0);
+                ctx.quadraticCurveTo(-2.2 * scale, 3 * scale, -1.5 * scale, 7 * scale);
+                ctx.lineTo(1.5 * scale, 7 * scale);
+                ctx.quadraticCurveTo(2.2 * scale, 3 * scale, 1.8 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                // Definición del gemelo
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.beginPath();
+                ctx.ellipse(0.8 * scale, 2.5 * scale, 0.8 * scale, 2 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Zapato Nike ultra realista
+                // Suela con textura
+                ctx.fillStyle = '#0a0a0a';
+                ctx.fillRect(-2.3 * scale, 7 * scale, 5 * scale, 2.5 * scale);
+                ctx.fillStyle = '#1a1a1a';
+                ctx.fillRect(-2.3 * scale, 7 * scale, 5 * scale, 0.3 * scale);
+                // Upper del zapato
+                const shoeGrad = ctx.createLinearGradient(-2 * scale, 7 * scale, 2 * scale, 9 * scale);
+                shoeGrad.addColorStop(0, '#000000');
+                shoeGrad.addColorStop(0.5, '#1a1a1a');
+                shoeGrad.addColorStop(1, '#000000');
+                ctx.fillStyle = shoeGrad;
+                ctx.beginPath();
+                ctx.moveTo(-2 * scale, 7 * scale);
+                ctx.quadraticCurveTo(0, 6.5 * scale, 2.7 * scale, 7 * scale);
+                ctx.lineTo(2.7 * scale, 8.5 * scale);
+                ctx.quadraticCurveTo(0, 9 * scale, -2 * scale, 8.5 * scale);
+                ctx.closePath();
+                ctx.fill();
+                // Logo Nike (swoosh)
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 0.4 * scale;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-1 * scale, 7.8 * scale);
+                ctx.quadraticCurveTo(0.5 * scale, 7.5 * scale, 1.5 * scale, 8 * scale);
+                ctx.stroke();
+                // Cordones
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 0.15 * scale;
+                for (let i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(-1.2 * scale, 7.2 * scale + i * 0.4 * scale);
+                    ctx.lineTo(1.2 * scale, 7.2 * scale + i * 0.4 * scale);
+                    ctx.stroke();
+                }
+                ctx.restore();
+                ctx.restore();
+                
+                // Pierna derecha (muslo) - SÚPER REALISTA
+                ctx.save();
+                ctx.translate(2 * scale, -5 * scale);
+                ctx.rotate(-legSwing * 0.5);
+                ctx.fillStyle = musloGradient;
+                ctx.beginPath();
+                ctx.moveTo(-2.5 * scale, 0);
+                ctx.quadraticCurveTo(-3 * scale, 4 * scale, -2.5 * scale, 8 * scale);
+                ctx.lineTo(2.5 * scale, 8 * scale);
+                ctx.quadraticCurveTo(3 * scale, 4 * scale, 2.5 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
+                ctx.lineWidth = 0.3 * scale;
+                ctx.beginPath();
+                ctx.moveTo(0, 1 * scale);
+                ctx.lineTo(0, 7.5 * scale);
+                ctx.stroke();
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.beginPath();
+                ctx.ellipse(-1.5 * scale, 4 * scale, 1 * scale, 3 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Rodilla
+                ctx.fillStyle = kneeGrad;
+                ctx.beginPath();
+                ctx.arc(0, 8 * scale, 2.3 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Pantorrilla
+                ctx.save();
+                ctx.translate(0, 8 * scale);
+                ctx.rotate(-legSwing * 0.3);
+                ctx.fillStyle = pantorrillaGrad;
+                ctx.beginPath();
+                ctx.moveTo(-1.8 * scale, 0);
+                ctx.quadraticCurveTo(-2.2 * scale, 3 * scale, -1.5 * scale, 7 * scale);
+                ctx.lineTo(1.5 * scale, 7 * scale);
+                ctx.quadraticCurveTo(2.2 * scale, 3 * scale, 1.8 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.beginPath();
+                ctx.ellipse(-0.8 * scale, 2.5 * scale, 0.8 * scale, 2 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Zapato
+                ctx.fillStyle = '#0a0a0a';
+                ctx.fillRect(-2.3 * scale, 7 * scale, 5 * scale, 2.5 * scale);
+                ctx.fillStyle = '#1a1a1a';
+                ctx.fillRect(-2.3 * scale, 7 * scale, 5 * scale, 0.3 * scale);
+                const shoeGrad2 = ctx.createLinearGradient(-2 * scale, 7 * scale, 2 * scale, 9 * scale);
+                shoeGrad2.addColorStop(0, '#000000');
+                shoeGrad2.addColorStop(0.5, '#1a1a1a');
+                shoeGrad2.addColorStop(1, '#000000');
+                ctx.fillStyle = shoeGrad2;
+                ctx.beginPath();
+                ctx.moveTo(-2 * scale, 7 * scale);
+                ctx.quadraticCurveTo(0, 6.5 * scale, 2.7 * scale, 7 * scale);
+                ctx.lineTo(2.7 * scale, 8.5 * scale);
+                ctx.quadraticCurveTo(0, 9 * scale, -2 * scale, 8.5 * scale);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 0.4 * scale;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-1 * scale, 7.8 * scale);
+                ctx.quadraticCurveTo(0.5 * scale, 7.5 * scale, 1.5 * scale, 8 * scale);
+                ctx.stroke();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 0.15 * scale;
+                for (let i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(-1.2 * scale, 7.2 * scale + i * 0.4 * scale);
+                    ctx.lineTo(1.2 * scale, 7.2 * scale + i * 0.4 * scale);
+                    ctx.stroke();
+                }
+                ctx.restore();
+                ctx.restore();
+                
+                // === CADERA con volumen ===
+                const hipGrad = ctx.createLinearGradient(-3 * scale, -6 * scale, 3 * scale, -3 * scale);
+                hipGrad.addColorStop(0, '#2c3e50');
+                hipGrad.addColorStop(0.5, '#34495e');
+                hipGrad.addColorStop(1, '#2c3e50');
+                ctx.fillStyle = hipGrad;
+                ctx.fillRect(-3.5 * scale, -6 * scale, 7 * scale, 3.5 * scale);
+                
+                // === TORSO ULTRA REALISTA (textura de camiseta y músculos) ===
+                // Camiseta con textura de tela
+                const torsoGradient = ctx.createLinearGradient(-6 * scale, -20 * scale, 6 * scale, -3 * scale);
+                torsoGradient.addColorStop(0, '#1f8b4d');
+                torsoGradient.addColorStop(0.2, '#27ae60');
+                torsoGradient.addColorStop(0.5, '#2ecc71');
+                torsoGradient.addColorStop(0.7, '#27ae60');
+                torsoGradient.addColorStop(1, '#1f7a43');
+                ctx.fillStyle = torsoGradient;
+                // Forma anatómica del torso
+                ctx.beginPath();
+                ctx.moveTo(0, -21 * scale);
+                ctx.bezierCurveTo(-6 * scale, -20 * scale, -6 * scale, -15 * scale, -5.5 * scale, -10 * scale);
+                ctx.bezierCurveTo(-5 * scale, -6 * scale, -4 * scale, -3 * scale, -3 * scale, -2.5 * scale);
+                ctx.lineTo(3 * scale, -2.5 * scale);
+                ctx.bezierCurveTo(4 * scale, -3 * scale, 5 * scale, -6 * scale, 5.5 * scale, -10 * scale);
+                ctx.bezierCurveTo(6 * scale, -15 * scale, 6 * scale, -20 * scale, 0, -21 * scale);
+                ctx.fill();
+                
+                // Pectorales definidos
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.beginPath();
+                ctx.arc(-2.5 * scale, -16 * scale, 2.5 * scale, 0, Math.PI);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(2.5 * scale, -16 * scale, 2.5 * scale, 0, Math.PI);
+                ctx.fill();
+                
+                // Abdominales ultra definidos (six-pack)
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
+                ctx.lineWidth = 0.4 * scale;
+                ctx.lineCap = 'round';
+                // Línea central
+                ctx.beginPath();
+                ctx.moveTo(0, -14 * scale);
+                ctx.lineTo(0, -5 * scale);
+                ctx.stroke();
+                // Abdominales superiores
+                for (let i = 0; i < 3; i++) {
+                    const yPos = -13 * scale + i * 3 * scale;
+                    // Izquierda
+                    ctx.beginPath();
+                    ctx.arc(-2 * scale, yPos, 1.5 * scale, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
+                    ctx.lineWidth = 0.3 * scale;
+                    ctx.stroke();
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+                    ctx.fill();
+                    // Derecha
+                    ctx.beginPath();
+                    ctx.arc(2 * scale, yPos, 1.5 * scale, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.fill();
+                }
+                
+                // Costillas y oblicuos
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.lineWidth = 0.2 * scale;
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(-4 * scale, -15 * scale + i * 2 * scale);
+                    ctx.quadraticCurveTo(-3 * scale, -14.5 * scale + i * 2 * scale, -2.5 * scale, -14 * scale + i * 2 * scale);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(4 * scale, -15 * scale + i * 2 * scale);
+                    ctx.quadraticCurveTo(3 * scale, -14.5 * scale + i * 2 * scale, 2.5 * scale, -14 * scale + i * 2 * scale);
+                    ctx.stroke();
+                }
+                
+                // Textura de tela (líneas sutiles)
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+                ctx.lineWidth = 0.1 * scale;
+                for (let i = -5; i < 5; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * scale, -20 * scale);
+                    ctx.lineTo(i * scale, -3 * scale);
+                    ctx.stroke();
+                }
+                
+                // === BRAZOS ULTRA MUSCULOSOS Y REALISTAS ===
+                const armSwing = Math.sin(animProgress * Math.PI * 8) * 0.5;
+                
+                // Brazo izquierdo
+                ctx.save();
+                ctx.translate(-5.5 * scale, -18 * scale);
+                ctx.rotate(-0.3 + armSwing);
+                
+                // Hombro deltoides 3D
+                const shoulderGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 2.5 * scale);
+                shoulderGrad.addColorStop(0, '#2ecc71');
+                shoulderGrad.addColorStop(0.5, '#27ae60');
+                shoulderGrad.addColorStop(1, '#1f8b4d');
+                ctx.fillStyle = shoulderGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, 2.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                // Sombra del hombro
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+                ctx.beginPath();
+                ctx.arc(0.5 * scale, 0.5 * scale, 2.2 * scale, 0, Math.PI);
+                ctx.fill();
+                
+                // Bíceps ultra definido
+                const bicepsGrad = ctx.createLinearGradient(-2 * scale, 0, 2 * scale, 6 * scale);
+                bicepsGrad.addColorStop(0, '#1f8b4d');
+                bicepsGrad.addColorStop(0.3, '#27ae60');
+                bicepsGrad.addColorStop(0.5, '#2ecc71');
+                bicepsGrad.addColorStop(0.7, '#27ae60');
+                bicepsGrad.addColorStop(1, '#1f8b4d');
+                ctx.fillStyle = bicepsGrad;
+                // Forma anatómica del bíceps
+                ctx.beginPath();
+                ctx.moveTo(-2 * scale, 0);
+                ctx.quadraticCurveTo(-2.5 * scale, 3 * scale, -1.8 * scale, 6 * scale);
+                ctx.lineTo(1.8 * scale, 6 * scale);
+                ctx.quadraticCurveTo(2.5 * scale, 3 * scale, 2 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                // Volumen del bíceps
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+                ctx.beginPath();
+                ctx.ellipse(0.8 * scale, 2.5 * scale, 1 * scale, 2 * scale, 0, 0, Math.PI);
+                ctx.fill();
+                
+                // Codo articulado
+                const elbowGrad = ctx.createRadialGradient(0, 6 * scale, 0, 0, 6 * scale, 2 * scale);
+                elbowGrad.addColorStop(0, '#27ae60');
+                elbowGrad.addColorStop(0.6, '#1f8b4d');
+                elbowGrad.addColorStop(1, '#176638');
+                ctx.fillStyle = elbowGrad;
+                ctx.beginPath();
+                ctx.arc(0, 6 * scale, 1.8 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Antebrazo con venas
+                ctx.save();
+                ctx.translate(0, 6 * scale);
+                ctx.rotate(armSwing * 0.5);
+                const forearmGrad = ctx.createLinearGradient(-1.5 * scale, 0, 1.5 * scale, 5 * scale);
+                forearmGrad.addColorStop(0, '#1f8b4d');
+                forearmGrad.addColorStop(0.5, '#27ae60');
+                forearmGrad.addColorStop(1, '#1f8b4d');
+                ctx.fillStyle = forearmGrad;
+                ctx.beginPath();
+                ctx.moveTo(-1.5 * scale, 0);
+                ctx.quadraticCurveTo(-1.8 * scale, 2.5 * scale, -1.3 * scale, 5 * scale);
+                ctx.lineTo(1.3 * scale, 5 * scale);
+                ctx.quadraticCurveTo(1.8 * scale, 2.5 * scale, 1.5 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                
+                // Mano realista con dedos
+                const handGrad = ctx.createRadialGradient(0, 5.5 * scale, 0, 0, 5.5 * scale, 2 * scale);
+                handGrad.addColorStop(0, '#ffe4c4');
+                handGrad.addColorStop(0.5, '#ffdbac');
+                handGrad.addColorStop(1, '#f4c7a0');
+                ctx.fillStyle = handGrad;
+                // Palma
+                ctx.beginPath();
+                ctx.ellipse(0, 5.5 * scale, 1.8 * scale, 2.2 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                // Dedos
+                for (let i = -1; i <= 1; i++) {
+                    ctx.beginPath();
+                    ctx.ellipse(i * 0.6 * scale, 7.5 * scale, 0.4 * scale, 1 * scale, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                // Pulgar
+                ctx.save();
+                ctx.translate(-1.5 * scale, 6 * scale);
+                ctx.rotate(-0.5);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 0.5 * scale, 1.2 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                // Líneas de la mano
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.lineWidth = 0.1 * scale;
+                ctx.beginPath();
+                ctx.moveTo(-0.8 * scale, 5 * scale);
+                ctx.quadraticCurveTo(0, 5.5 * scale, 0.8 * scale, 5 * scale);
+                ctx.stroke();
+                
+                ctx.restore();
+                ctx.restore();
+                
+                // Brazo derecho (simétrico)
+                ctx.save();
+                ctx.translate(5.5 * scale, -18 * scale);
+                ctx.rotate(0.3 - armSwing);
+                ctx.fillStyle = shoulderGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, 2.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+                ctx.beginPath();
+                ctx.arc(-0.5 * scale, 0.5 * scale, 2.2 * scale, 0, Math.PI);
+                ctx.fill();
+                ctx.fillStyle = bicepsGrad;
+                ctx.beginPath();
+                ctx.moveTo(-2 * scale, 0);
+                ctx.quadraticCurveTo(-2.5 * scale, 3 * scale, -1.8 * scale, 6 * scale);
+                ctx.lineTo(1.8 * scale, 6 * scale);
+                ctx.quadraticCurveTo(2.5 * scale, 3 * scale, 2 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+                ctx.beginPath();
+                ctx.ellipse(-0.8 * scale, 2.5 * scale, 1 * scale, 2 * scale, 0, 0, Math.PI);
+                ctx.fill();
+                ctx.fillStyle = elbowGrad;
+                ctx.beginPath();
+                ctx.arc(0, 6 * scale, 1.8 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.save();
+                ctx.translate(0, 6 * scale);
+                ctx.rotate(-armSwing * 0.5);
+                ctx.fillStyle = forearmGrad;
+                ctx.beginPath();
+                ctx.moveTo(-1.5 * scale, 0);
+                ctx.quadraticCurveTo(-1.8 * scale, 2.5 * scale, -1.3 * scale, 5 * scale);
+                ctx.lineTo(1.3 * scale, 5 * scale);
+                ctx.quadraticCurveTo(1.8 * scale, 2.5 * scale, 1.5 * scale, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = handGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, 5.5 * scale, 1.8 * scale, 2.2 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                for (let i = -1; i <= 1; i++) {
+                    ctx.beginPath();
+                    ctx.ellipse(i * 0.6 * scale, 7.5 * scale, 0.4 * scale, 1 * scale, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.save();
+                ctx.translate(1.5 * scale, 6 * scale);
+                ctx.rotate(0.5);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 0.5 * scale, 1.2 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.lineWidth = 0.1 * scale;
+                ctx.beginPath();
+                ctx.moveTo(-0.8 * scale, 5 * scale);
+                ctx.quadraticCurveTo(0, 5.5 * scale, 0.8 * scale, 5 * scale);
+                ctx.stroke();
+                ctx.restore();
+                ctx.restore();
+                
+                // === CUELLO CON MÚSCULO ===
+                const neckGrad = ctx.createLinearGradient(-2 * scale, -23 * scale, 2 * scale, -20 * scale);
+                neckGrad.addColorStop(0, '#f4c7a0');
+                neckGrad.addColorStop(0.5, '#ffdbac');
+                neckGrad.addColorStop(1, '#f4c7a0');
+                ctx.fillStyle = neckGrad;
+                ctx.beginPath();
+                ctx.moveTo(-2 * scale, -23 * scale);
+                ctx.lineTo(-2 * scale, -20 * scale);
+                ctx.lineTo(2 * scale, -20 * scale);
+                ctx.lineTo(2 * scale, -23 * scale);
+                ctx.quadraticCurveTo(0, -22.5 * scale, -2 * scale, -23 * scale);
+                ctx.fill();
+                // Tendones del cuello
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.lineWidth = 0.2 * scale;
+                ctx.beginPath();
+                ctx.moveTo(-0.8 * scale, -22.5 * scale);
+                ctx.lineTo(-0.6 * scale, -20.5 * scale);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0.8 * scale, -22.5 * scale);
+                ctx.lineTo(0.6 * scale, -20.5 * scale);
+                ctx.stroke();
+                
+                // === CABEZA HIPERREALISTA ===
+                // Cráneo con iluminación 3D realista
+                const headGradient = ctx.createRadialGradient(-2 * scale, -29 * scale, 0, 0, -27 * scale, 7 * scale);
+                headGradient.addColorStop(0, '#ffe8d6');
+                headGradient.addColorStop(0.3, '#ffe4c4');
+                headGradient.addColorStop(0.6, '#ffdbac');
+                headGradient.addColorStop(0.8, '#f4c7a0');
+                headGradient.addColorStop(1, '#d4a574');
+                ctx.fillStyle = headGradient;
+                ctx.beginPath();
+                ctx.arc(0, -27 * scale, 5.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Sombras faciales volumétricas (estructura ósea)
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
+                // Sombra debajo de pómulos
+                ctx.beginPath();
+                ctx.ellipse(-2.5 * scale, -26 * scale, 1.5 * scale, 0.8 * scale, -0.3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(2.5 * scale, -26 * scale, 1.5 * scale, 0.8 * scale, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+                // Sombra de mandíbula
+                ctx.beginPath();
+                ctx.ellipse(0, -24 * scale, 3 * scale, 1.2 * scale, 0, 0, Math.PI);
+                ctx.fill();
+                
+                // Orejas ultra detalladas
+                ctx.fillStyle = '#f4c7a0';
+                ctx.beginPath();
+                ctx.ellipse(-5.2 * scale, -27 * scale, 1.4 * scale, 2.2 * scale, -0.15, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(5.2 * scale, -27 * scale, 1.4 * scale, 2.2 * scale, 0.15, 0, Math.PI * 2);
+                ctx.fill();
+                // Hélix de la oreja
+                ctx.strokeStyle = '#d4a574';
+                ctx.lineWidth = 0.2 * scale;
+                ctx.beginPath();
+                ctx.arc(-5.2 * scale, -27 * scale, 1.2 * scale, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(5.2 * scale, -27 * scale, 1.2 * scale, 0, Math.PI * 2);
+                ctx.stroke();
+                // Interior de orejas (concha)
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+                ctx.beginPath();
+                ctx.ellipse(-5.3 * scale, -27 * scale, 0.6 * scale, 0.8 * scale, -0.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(5.3 * scale, -27 * scale, 0.6 * scale, 0.8 * scale, 0.2, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // === OJOS HIPER REALISTAS (con profundidad y vida) ===
+                // Globos oculares con sombra
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.beginPath();
+                ctx.ellipse(-2 * scale, -28 * scale, 1.3 * scale, 1.4 * scale, -0.1, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(2 * scale, -28 * scale, 1.3 * scale, 1.4 * scale, 0.1, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Blanco del ojo
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.ellipse(-2 * scale, -28 * scale, 1.2 * scale, 1.3 * scale, -0.1, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(2 * scale, -28 * scale, 1.2 * scale, 1.3 * scale, 0.1, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Venas sutiles en el blanco del ojo
+                ctx.strokeStyle = 'rgba(255, 0, 0, 0.05)';
+                ctx.lineWidth = 0.08 * scale;
+                for (let i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo((-2 - 0.8) * scale, (-28 + i * 0.3) * scale);
+                    ctx.lineTo((-2 + 0.3) * scale, (-28 + i * 0.2 - 0.2) * scale);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo((2 + 0.8) * scale, (-28 + i * 0.3) * scale);
+                    ctx.lineTo((2 - 0.3) * scale, (-28 + i * 0.2 - 0.2) * scale);
+                    ctx.stroke();
+                }
+                
+                // Iris detallado con patrón radial
+                const irisGrad = ctx.createRadialGradient(-2 * scale, -28 * scale, 0, -2 * scale, -28 * scale, 0.7 * scale);
+                irisGrad.addColorStop(0, '#6bb6ff');
+                irisGrad.addColorStop(0.2, '#4a90e2');
+                irisGrad.addColorStop(0.5, '#2e5c8a');
+                irisGrad.addColorStop(0.8, '#1a3a5a');
+                irisGrad.addColorStop(1, '#0d1f2d');
+                ctx.fillStyle = irisGrad;
+                ctx.beginPath();
+                ctx.arc(-2 * scale, -28 * scale, 0.7 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                const irisGrad2 = ctx.createRadialGradient(2 * scale, -28 * scale, 0, 2 * scale, -28 * scale, 0.7 * scale);
+                irisGrad2.addColorStop(0, '#6bb6ff');
+                irisGrad2.addColorStop(0.2, '#4a90e2');
+                irisGrad2.addColorStop(0.5, '#2e5c8a');
+                irisGrad2.addColorStop(0.8, '#1a3a5a');
+                irisGrad2.addColorStop(1, '#0d1f2d');
+                ctx.fillStyle = irisGrad2;
+                ctx.beginPath();
+                ctx.arc(2 * scale, -28 * scale, 0.7 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Patrón de iris (líneas radiales)
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.lineWidth = 0.05 * scale;
+                for (let i = 0; i < 12; i++) {
+                    const angle = (i / 12) * Math.PI * 2;
+                    ctx.beginPath();
+                    ctx.moveTo(-2 * scale + Math.cos(angle) * 0.3 * scale, -28 * scale + Math.sin(angle) * 0.3 * scale);
+                    ctx.lineTo(-2 * scale + Math.cos(angle) * 0.7 * scale, -28 * scale + Math.sin(angle) * 0.7 * scale);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(2 * scale + Math.cos(angle) * 0.3 * scale, -28 * scale + Math.sin(angle) * 0.3 * scale);
+                    ctx.lineTo(2 * scale + Math.cos(angle) * 0.7 * scale, -28 * scale + Math.sin(angle) * 0.7 * scale);
+                    ctx.stroke();
+                }
+                
+                // Pupilas con borde limbus
+                ctx.fillStyle = '#000000';
+                ctx.beginPath();
+                ctx.arc(-2 * scale, -28 * scale, 0.4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(2 * scale, -28 * scale, 0.4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Anillo limbus (borde oscuro del iris)
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.4)';
+                ctx.lineWidth = 0.08 * scale;
+                ctx.beginPath();
+                ctx.arc(-2 * scale, -28 * scale, 0.68 * scale, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(2 * scale, -28 * scale, 0.68 * scale, 0, Math.PI * 2);
+                ctx.stroke();
+                
+                // Brillo en ojos (reflejo de luz realista)
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+                ctx.beginPath();
+                ctx.arc(-1.65 * scale, -28.35 * scale, 0.25 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(2.35 * scale, -28.35 * scale, 0.25 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                // Brillo secundario
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.beginPath();
+                ctx.arc(-2.2 * scale, -27.75 * scale, 0.12 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(1.8 * scale, -27.75 * scale, 0.12 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Pestañas superiores realistas
+                ctx.strokeStyle = '#3c3c3c';
+                ctx.lineWidth = 0.15 * scale;
+                ctx.lineCap = 'round';
+                for (let i = 0; i < 7; i++) {
+                    const xOffset = (-3 + i * 0.5) * scale;
+                    const curve = Math.sin(i * 0.5) * 0.15 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(xOffset, -28.9 * scale);
+                    ctx.quadraticCurveTo(xOffset + curve, -29.5 * scale, xOffset + curve * 0.5, -29.8 * scale);
+                    ctx.stroke();
+                }
+                for (let i = 0; i < 7; i++) {
+                    const xOffset = (0.5 + i * 0.5) * scale;
+                    const curve = Math.sin(i * 0.5) * 0.15 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(xOffset, -28.9 * scale);
+                    ctx.quadraticCurveTo(xOffset + curve, -29.5 * scale, xOffset + curve * 0.5, -29.8 * scale);
+                    ctx.stroke();
+                }
+                
+                // Pestañas inferiores
+                ctx.lineWidth = 0.1 * scale;
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo((-2.5 + i * 0.3) * scale, -27.2 * scale);
+                    ctx.lineTo((-2.5 + i * 0.3) * scale, -26.8 * scale);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo((1.3 + i * 0.3) * scale, -27.2 * scale);
+                    ctx.lineTo((1.3 + i * 0.3) * scale, -26.8 * scale);
+                    ctx.stroke();
+                }
+                
+                // === CEJAS REALISTAS Y EXPRESIVAS ===
+                ctx.strokeStyle = '#c0932b';
+                ctx.lineWidth = 0.25 * scale;
+                ctx.lineCap = 'round';
+                // Ceja izquierda (pelos individuales)
+                for (let i = 0; i < 12; i++) {
+                    const startX = (-3.2 + i * 0.25) * scale;
+                    const startY = (-30 + Math.sin(i * 0.3) * 0.2) * scale;
+                    const angle = -0.3 + i * 0.05;
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(startX + Math.cos(angle) * 0.4 * scale, startY + Math.sin(angle) * 0.4 * scale);
+                    ctx.stroke();
+                }
+                // Ceja derecha
+                for (let i = 0; i < 12; i++) {
+                    const startX = (0.2 + i * 0.25) * scale;
+                    const startY = (-30 + Math.sin(i * 0.3) * 0.2) * scale;
+                    const angle = Math.PI + 0.3 - i * 0.05;
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(startX + Math.cos(angle) * 0.4 * scale, startY + Math.sin(angle) * 0.4 * scale);
+                    ctx.stroke();
+                }
+                // Base gruesa de las cejas
+                ctx.lineWidth = 0.6 * scale;
+                ctx.globalAlpha = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(-3 * scale, -29.7 * scale);
+                ctx.quadraticCurveTo(-2 * scale, -30.3 * scale, -0.5 * scale, -29.8 * scale);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0.5 * scale, -29.8 * scale);
+                ctx.quadraticCurveTo(2 * scale, -30.3 * scale, 3 * scale, -29.7 * scale);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+                
+                // === NARIZ 3D ULTRA REALISTA ===
+                // Puente nasal con sombra
+                ctx.strokeStyle = 'rgba(212, 165, 116, 0.4)';
+                ctx.lineWidth = 0.6 * scale;
+                ctx.beginPath();
+                ctx.moveTo(0, -28 * scale);
+                ctx.lineTo(0.3 * scale, -25.5 * scale);
+                ctx.stroke();
+                
+                // Iluminación del puente
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 0.3 * scale;
+                ctx.beginPath();
+                ctx.moveTo(-0.2 * scale, -27.5 * scale);
+                ctx.lineTo(0.1 * scale, -25.8 * scale);
+                ctx.stroke();
+                
+                // Punta de nariz con volumen
+                ctx.fillStyle = '#ffdbac';
+                ctx.beginPath();
+                ctx.ellipse(0.3 * scale, -25.3 * scale, 0.7 * scale, 0.6 * scale, 0.2, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Sombra lateral de nariz
+                ctx.fillStyle = 'rgba(212, 165, 116, 0.4)';
+                ctx.beginPath();
+                ctx.ellipse(0.8 * scale, -25.5 * scale, 0.4 * scale, 0.8 * scale, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Fosas nasales detalladas
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+                ctx.beginPath();
+                ctx.ellipse(-0.15 * scale, -25.2 * scale, 0.25 * scale, 0.2 * scale, -0.3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(0.6 * scale, -25.2 * scale, 0.25 * scale, 0.2 * scale, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Brillo en la punta de nariz
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.beginPath();
+                ctx.arc(0.1 * scale, -25.5 * scale, 0.2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // === BOCA SONRIENTE REALISTA ===
+                // Labio superior con forma
+                ctx.fillStyle = '#d4876f';
+                ctx.beginPath();
+                ctx.moveTo(-1.8 * scale, -24.5 * scale);
+                ctx.quadraticCurveTo(-0.9 * scale, -24.8 * scale, 0, -24.7 * scale);
+                ctx.quadraticCurveTo(0.9 * scale, -24.8 * scale, 1.8 * scale, -24.5 * scale);
+                ctx.quadraticCurveTo(0.9 * scale, -24.3 * scale, 0, -24.4 * scale);
+                ctx.quadraticCurveTo(-0.9 * scale, -24.3 * scale, -1.8 * scale, -24.5 * scale);
+                ctx.fill();
+                
+                // Labio inferior con volumen
+                ctx.fillStyle = '#e89b85';
+                ctx.beginPath();
+                ctx.moveTo(-1.8 * scale, -24.5 * scale);
+                ctx.quadraticCurveTo(-0.9 * scale, -23.8 * scale, 0, -23.9 * scale);
+                ctx.quadraticCurveTo(0.9 * scale, -23.8 * scale, 1.8 * scale, -24.5 * scale);
+                ctx.quadraticCurveTo(0.9 * scale, -24.2 * scale, 0, -24.3 * scale);
+                ctx.quadraticCurveTo(-0.9 * scale, -24.2 * scale, -1.8 * scale, -24.5 * scale);
+                ctx.fill();
+                
+                // Línea de separación de labios
+                ctx.strokeStyle = '#c97a5f';
+                ctx.lineWidth = 0.2 * scale;
+                ctx.beginPath();
+                ctx.moveTo(-1.8 * scale, -24.5 * scale);
+                ctx.quadraticCurveTo(-0.9 * scale, -24.2 * scale, 0, -24.3 * scale);
+                ctx.quadraticCurveTo(0.9 * scale, -24.2 * scale, 1.8 * scale, -24.5 * scale);
+                ctx.stroke();
+                
+                // Sonrisa (comisuras)
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.lineWidth = 0.15 * scale;
+                ctx.beginPath();
+                ctx.moveTo(-1.8 * scale, -24.5 * scale);
+                ctx.lineTo(-2.2 * scale, -24.3 * scale);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(1.8 * scale, -24.5 * scale);
+                ctx.lineTo(2.2 * scale, -24.3 * scale);
+                ctx.stroke();
+                
+                // Brillo en labio inferior
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.beginPath();
+                ctx.ellipse(0, -24.1 * scale, 0.8 * scale, 0.15 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // === CABELLO RUBIO ULTRA REALISTA ===
+                // Base del cabello con degradado volumétrico
+                const hairGrad = ctx.createRadialGradient(-1.5 * scale, -32 * scale, 0, 0, -30 * scale, 8 * scale);
+                hairGrad.addColorStop(0, '#f5e6b3');
+                hairGrad.addColorStop(0.2, '#f0d080');
+                hairGrad.addColorStop(0.5, '#d4a017');
+                hairGrad.addColorStop(0.7, '#c89516');
+                hairGrad.addColorStop(1, '#8b6914');
+                ctx.fillStyle = hairGrad;
+                // Volumen principal del cráneo
+                ctx.beginPath();
+                ctx.arc(0, -30.5 * scale, 7 * scale, Math.PI, 0);
+                ctx.fill();
+                // Volúmenes laterales
+                ctx.beginPath();
+                ctx.arc(-4 * scale, -29 * scale, 4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(4 * scale, -29 * scale, 4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                // Copete frontal
+                ctx.beginPath();
+                ctx.arc(0, -32.5 * scale, 4.5 * scale, 0, Math.PI);
+                ctx.fill();
+                
+                // Mechones individuales ultra detallados (capa base oscura)
+                ctx.strokeStyle = '#8b6914';
+                ctx.lineWidth = 0.5 * scale;
+                ctx.lineCap = 'round';
+                for (let i = -8; i <= 8; i++) {
+                    const curvature = Math.sin(i * 0.4) * 2;
+                    const thickness = 0.3 + Math.abs(Math.sin(i * 0.5)) * 0.3;
+                    ctx.lineWidth = thickness * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(i * scale * 0.7, -34 * scale);
+                    ctx.quadraticCurveTo(
+                        i * scale * 0.7 + curvature * scale, 
+                        -32 * scale, 
+                        i * scale * 0.85, 
+                        -29 * scale
+                    );
+                    ctx.quadraticCurveTo(
+                        i * scale * 0.9, 
+                        -27 * scale, 
+                        i * scale * 0.95 + curvature * 0.5 * scale, 
+                        -25 * scale
+                    );
+                    ctx.stroke();
+                }
+                
+                // Mechones medianos (tono medio)
+                ctx.strokeStyle = '#d4a017';
+                for (let i = -7; i <= 7; i += 0.7) {
+                    const offset = Math.sin(i * 1.2) * 0.8;
+                    const curve = Math.cos(i * 0.6) * 1.8;
+                    ctx.lineWidth = (0.35 + Math.random() * 0.15) * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(i * scale * 0.7 + offset * scale, -33.5 * scale);
+                    ctx.quadraticCurveTo(
+                        i * scale * 0.75 + curve * scale, 
+                        -31.5 * scale, 
+                        i * scale * 0.85 + offset * scale, 
+                        -28.5 * scale
+                    );
+                    ctx.stroke();
+                }
+                
+                // Mechones claros superficiales (brillo)
+                ctx.strokeStyle = '#f0d080';
+                for (let i = -6; i <= 6; i += 0.8) {
+                    const wiggle = Math.sin(i * 2) * 0.5;
+                    ctx.lineWidth = (0.25 + Math.random() * 0.1) * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(i * scale * 0.7, -33 * scale + wiggle * scale);
+                    ctx.quadraticCurveTo(
+                        i * scale * 0.75 + wiggle * scale * 2, 
+                        -31 * scale, 
+                        i * scale * 0.8 + wiggle * scale, 
+                        -28 * scale
+                    );
+                    ctx.stroke();
+                }
+                
+                // Mechones laterales ultra detallados (izquierda)
+                for (let i = 0; i < 15; i++) {
+                    const yStart = -31 + i * 0.4;
+                    const curve = Math.sin(i * 0.5) * 1.2;
+                    const brightness = i % 3;
+                    ctx.strokeStyle = brightness === 0 ? '#8b6914' : brightness === 1 ? '#c89516' : '#f0d080';
+                    ctx.lineWidth = (0.3 + Math.random() * 0.15) * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(-5.5 * scale, yStart * scale);
+                    ctx.quadraticCurveTo(
+                        (-6.5 + curve) * scale, 
+                        (yStart + 0.8) * scale, 
+                        (-6 + curve * 0.5) * scale, 
+                        (yStart + 1.8) * scale
+                    );
+                    ctx.stroke();
+                }
+                
+                // Mechones laterales (derecha)
+                for (let i = 0; i < 15; i++) {
+                    const yStart = -31 + i * 0.4;
+                    const curve = Math.sin(i * 0.5) * 1.2;
+                    const brightness = i % 3;
+                    ctx.strokeStyle = brightness === 0 ? '#8b6914' : brightness === 1 ? '#c89516' : '#f0d080';
+                    ctx.lineWidth = (0.3 + Math.random() * 0.15) * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(5.5 * scale, yStart * scale);
+                    ctx.quadraticCurveTo(
+                        (6.5 - curve) * scale, 
+                        (yStart + 0.8) * scale, 
+                        (6 - curve * 0.5) * scale, 
+                        (yStart + 1.8) * scale
+                    );
+                    ctx.stroke();
+                }
+                
+                // Mechones muy claros (highlights del sol)
+                ctx.strokeStyle = '#f5e6b3';
+                ctx.lineWidth = 0.2 * scale;
+                for (let i = -4; i <= 4; i += 1.5) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * scale * 0.7, -33.5 * scale);
+                    ctx.lineTo(i * scale * 0.75, -30 * scale);
+                    ctx.stroke();
+                }
+                
+                // Flequillo frontal detallado
+                for (let i = -3; i <= 3; i += 0.6) {
+                    const flip = Math.sin(i * 2) * 1.5;
+                    const shade = i % 2 === 0 ? '#d4a017' : '#f0d080';
+                    ctx.strokeStyle = shade;
+                    ctx.lineWidth = 0.35 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(i * scale, -32 * scale);
+                    ctx.quadraticCurveTo(
+                        i * scale + flip * scale, 
+                        -30.5 * scale, 
+                        (i + flip * 0.3) * scale, 
+                        -29 * scale
+                    );
+                    ctx.stroke();
+                }
+                
+                // === PÉRTIGA (carbono realista) ===
+                ctx.save();
+                ctx.translate(6 * scale, -15 * scale);
+                ctx.rotate(-0.6);
+                const poleGradient = ctx.createLinearGradient(0, 0, 0, 25 * scale);
+                poleGradient.addColorStop(0, '#e74c3c');
+                poleGradient.addColorStop(0.5, '#c0392b');
+                poleGradient.addColorStop(1, '#e74c3c');
+                ctx.strokeStyle = poleGradient;
+                ctx.lineWidth = 1.2 * scale;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(2 * scale, 12 * scale, 0, 25 * scale);
+                ctx.stroke();
+                // Brillo en pértiga
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 0.4 * scale;
+                ctx.beginPath();
+                ctx.moveTo(-0.3 * scale, 2 * scale);
+                ctx.lineTo(-0.3 * scale, 15 * scale);
+                ctx.stroke();
+                ctx.restore();
+                
+            } else if (phase === 'flight') {
+                // Rotación durante el vuelo
+                const rotation = animProgress * Math.PI * 1.5;
+                ctx.rotate(rotation);
+                
+                // === SOMBRA EN EL AIRE ===
+                ctx.save();
+                ctx.globalAlpha = 0.15;
+                ctx.fillStyle = '#000000';
+                ctx.translate(3 * scale, 40 * scale);
+                ctx.scale(1.5, 0.2);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 10 * scale, 5 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                // Cuerpo arqueado (Fosbury Flop modificado)
+                // === PIERNAS EXTENDIDAS ===
+                ctx.save();
+                ctx.translate(-3 * scale, -8 * scale);
+                ctx.rotate(animProgress * 0.5);
+                const legGrad = ctx.createLinearGradient(-2 * scale, 0, 2 * scale, 0);
+                legGrad.addColorStop(0, '#2c3e50');
+                legGrad.addColorStop(0.5, '#34495e');
+                legGrad.addColorStop(1, '#2c3e50');
+                ctx.fillStyle = legGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-2 * scale, 5 * scale, -1 * scale, 12 * scale);
+                ctx.lineTo(1 * scale, 12 * scale);
+                ctx.quadraticCurveTo(2 * scale, 5 * scale, 0, 0);
+                ctx.fill();
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-1.5 * scale, 12 * scale, 3 * scale, 1.5 * scale);
+                ctx.restore();
+                
+                ctx.save();
+                ctx.translate(3 * scale, -8 * scale);
+                ctx.rotate(-animProgress * 0.5);
+                ctx.fillStyle = legGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-2 * scale, 5 * scale, -1 * scale, 12 * scale);
+                ctx.lineTo(1 * scale, 12 * scale);
+                ctx.quadraticCurveTo(2 * scale, 5 * scale, 0, 0);
+                ctx.fill();
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-1.5 * scale, 12 * scale, 3 * scale, 1.5 * scale);
+                ctx.restore();
+                
+                // === CADERA Y TORSO ARQUEADO ===
+                ctx.fillStyle = '#34495e';
+                ctx.beginPath();
+                ctx.ellipse(0, -5 * scale, 4 * scale, 3 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                const torsoGrad = ctx.createRadialGradient(0, -15 * scale, 0, 0, -15 * scale, 8 * scale);
+                torsoGrad.addColorStop(0, '#2ecc71');
+                torsoGrad.addColorStop(0.6, '#27ae60');
+                torsoGrad.addColorStop(1, '#229954');
+                ctx.fillStyle = torsoGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, -15 * scale, 6 * scale, 12 * scale, Math.PI * 0.1, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // === BRAZOS EXTENDIDOS HACIA ATRÁS ===
+                ctx.save();
+                ctx.translate(-6 * scale, -18 * scale);
+                ctx.rotate(-animProgress * 0.8);
+                const armGrad = ctx.createLinearGradient(0, 0, 0, 12 * scale);
+                armGrad.addColorStop(0, '#2ecc71');
+                armGrad.addColorStop(1, '#27ae60');
+                ctx.fillStyle = armGrad;
+                ctx.fillRect(-1.5 * scale, 0, 3 * scale, 12 * scale);
+                ctx.fillStyle = '#ffdbac';
+                ctx.beginPath();
+                ctx.arc(0, 12 * scale, 1.8 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                ctx.save();
+                ctx.translate(6 * scale, -18 * scale);
+                ctx.rotate(animProgress * 0.8);
+                ctx.fillStyle = armGrad;
+                ctx.fillRect(-1.5 * scale, 0, 3 * scale, 12 * scale);
+                ctx.fillStyle = '#ffdbac';
+                ctx.beginPath();
+                ctx.arc(0, 12 * scale, 1.8 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                // === CUELLO Y CABEZA ===
+                ctx.fillStyle = '#ffdbac';
+                ctx.fillRect(-1.5 * scale, -26 * scale, 3 * scale, 4 * scale);
+                
+                const headGrad = ctx.createRadialGradient(0, -29 * scale, 0, 0, -29 * scale, 6 * scale);
+                headGrad.addColorStop(0, '#ffe4c4');
+                headGrad.addColorStop(0.7, '#ffdbac');
+                headGrad.addColorStop(1, '#f4c7a0');
+                ctx.fillStyle = headGrad;
+                ctx.beginPath();
+                ctx.arc(0, -29 * scale, 5.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Cara detallada
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.ellipse(-1.5 * scale, -30 * scale, 0.9 * scale, 1.1 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(1.5 * scale, -30 * scale, 0.9 * scale, 1.1 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#4a4a4a';
+                ctx.beginPath();
+                ctx.arc(-1.5 * scale, -30 * scale, 0.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(1.5 * scale, -30 * scale, 0.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Pelo en movimiento
+                ctx.fillStyle = '#d4a017';
+                ctx.beginPath();
+                ctx.arc(-2 * scale, -31 * scale, 4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(2 * scale, -31 * scale, 4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(0, -33 * scale, 6 * scale, Math.PI, 0);
+                ctx.fill();
+                
+                // Pértiga desapareciendo
+                if (animProgress < 0.4) {
+                    ctx.save();
+                    ctx.globalAlpha = 1 - animProgress * 2.5;
+                    ctx.translate(10 * scale, -12 * scale);
+                    ctx.rotate(-Math.PI / 4);
+                    ctx.strokeStyle = '#e74c3c';
+                    ctx.lineWidth = 1.2 * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(0, 20 * scale);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                
+            } else if (phase === 'land') {
+                // Posición de aterrizaje en colchoneta (más realista)
+                const landRotation = animProgress < 0.3 ? Math.PI * 0.5 : Math.PI * 0.15;
+                ctx.rotate(landRotation);
+                
+                // Sombra dinámica
+                ctx.save();
+                ctx.globalAlpha = 0.4;
+                ctx.fillStyle = '#000000';
+                ctx.scale(1.5, 0.3);
+                ctx.beginPath();
+                ctx.ellipse(0, 15 * scale, 12 * scale, 6 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                // === PIERNAS FLEXIONADAS (impacto) ===
+                const legFlex = animProgress < 0.3 ? 0.8 : 0.4;
+                
+                ctx.save();
+                ctx.translate(-3 * scale, -2 * scale);
+                ctx.rotate(legFlex);
+                const legGrad = ctx.createLinearGradient(-2 * scale, 0, 2 * scale, 0);
+                legGrad.addColorStop(0, '#2c3e50');
+                legGrad.addColorStop(0.5, '#34495e');
+                legGrad.addColorStop(1, '#2c3e50');
+                ctx.fillStyle = legGrad;
+                // Muslo
+                ctx.fillRect(-2 * scale, 0, 4 * scale, 9 * scale);
+                // Rodilla
+                ctx.fillStyle = '#2c3e50';
+                ctx.beginPath();
+                ctx.arc(0, 9 * scale, 2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                // Pantorrilla
+                ctx.save();
+                ctx.translate(0, 9 * scale);
+                ctx.rotate(legFlex * 0.6);
+                ctx.fillStyle = legGrad;
+                ctx.fillRect(-1.5 * scale, 0, 3 * scale, 8 * scale);
+                // Zapato
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-2 * scale, 8 * scale, 4 * scale, 2 * scale);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(-2 * scale, 8.5 * scale, 4 * scale, 0.5 * scale);
+                ctx.restore();
+                ctx.restore();
+                
+                ctx.save();
+                ctx.translate(3 * scale, -2 * scale);
+                ctx.rotate(-legFlex);
+                ctx.fillStyle = legGrad;
+                ctx.fillRect(-2 * scale, 0, 4 * scale, 9 * scale);
+                ctx.fillStyle = '#2c3e50';
+                ctx.beginPath();
+                ctx.arc(0, 9 * scale, 2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.save();
+                ctx.translate(0, 9 * scale);
+                ctx.rotate(-legFlex * 0.6);
+                ctx.fillStyle = legGrad;
+                ctx.fillRect(-1.5 * scale, 0, 3 * scale, 8 * scale);
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-2 * scale, 8 * scale, 4 * scale, 2 * scale);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(-2 * scale, 8.5 * scale, 4 * scale, 0.5 * scale);
+                ctx.restore();
+                ctx.restore();
+                
+                // === CADERA ===
+                ctx.fillStyle = '#34495e';
+                ctx.fillRect(-3.5 * scale, -4 * scale, 7 * scale, 4 * scale);
+                
+                // === TORSO (comprimido por impacto) ===
+                const torsoGrad = ctx.createLinearGradient(-4 * scale, -18 * scale, 4 * scale, -4 * scale);
+                torsoGrad.addColorStop(0, '#27ae60');
+                torsoGrad.addColorStop(0.5, '#2ecc71');
+                torsoGrad.addColorStop(1, '#27ae60');
+                ctx.fillStyle = torsoGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, -18 * scale);
+                ctx.bezierCurveTo(-5 * scale, -16 * scale, -5 * scale, -6 * scale, -3.5 * scale, 0);
+                ctx.lineTo(3.5 * scale, 0);
+                ctx.bezierCurveTo(5 * scale, -6 * scale, 5 * scale, -16 * scale, 0, -18 * scale);
+                ctx.fill();
+                
+                // === BRAZOS (amortiguando caída) ===
+                const armExtend = animProgress < 0.3 ? -1.2 : -0.6;
+                
+                ctx.save();
+                ctx.translate(-5 * scale, -14 * scale);
+                ctx.rotate(armExtend);
+                const armGrad = ctx.createLinearGradient(0, 0, 0, 12 * scale);
+                armGrad.addColorStop(0, '#2ecc71');
+                armGrad.addColorStop(1, '#27ae60');
+                ctx.fillStyle = '#2ecc71';
+                ctx.beginPath();
+                ctx.arc(0, 0, 2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = armGrad;
+                ctx.fillRect(-1.5 * scale, 0, 3 * scale, 12 * scale);
+                ctx.fillStyle = '#ffdbac';
+                ctx.beginPath();
+                ctx.arc(0, 12 * scale, 2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                ctx.save();
+                ctx.translate(5 * scale, -14 * scale);
+                ctx.rotate(-armExtend);
+                ctx.fillStyle = '#2ecc71';
+                ctx.beginPath();
+                ctx.arc(0, 0, 2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = armGrad;
+                ctx.fillRect(-1.5 * scale, 0, 3 * scale, 12 * scale);
+                ctx.fillStyle = '#ffdbac';
+                ctx.beginPath();
+                ctx.arc(0, 12 * scale, 2 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                // === CUELLO ===
+                ctx.fillStyle = '#ffdbac';
+                ctx.fillRect(-1.5 * scale, -21 * scale, 3 * scale, 3 * scale);
+                
+                // === CABEZA ===
+                const headGrad = ctx.createRadialGradient(0, -24 * scale, 0, 0, -24 * scale, 5.5 * scale);
+                headGrad.addColorStop(0, '#ffe4c4');
+                headGrad.addColorStop(0.7, '#ffdbac');
+                headGrad.addColorStop(1, '#f4c7a0');
+                ctx.fillStyle = headGrad;
+                ctx.beginPath();
+                ctx.arc(0, -24 * scale, 5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Cara con expresión de concentración
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.ellipse(-1.5 * scale, -25 * scale, 0.9 * scale, 1.1 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(1.5 * scale, -25 * scale, 0.9 * scale, 1.1 * scale, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#4a4a4a';
+                ctx.beginPath();
+                ctx.arc(-1.5 * scale, -25 * scale, 0.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(1.5 * scale, -25 * scale, 0.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#000000';
+                ctx.beginPath();
+                ctx.arc(-1.5 * scale, -25 * scale, 0.3 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(1.5 * scale, -25 * scale, 0.3 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Cejas
+                ctx.strokeStyle = '#654321';
+                ctx.lineWidth = 0.5 * scale;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-2.5 * scale, -26.5 * scale);
+                ctx.quadraticCurveTo(-1.5 * scale, -27 * scale, -0.5 * scale, -26.5 * scale);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0.5 * scale, -26.5 * scale);
+                ctx.quadraticCurveTo(1.5 * scale, -27 * scale, 2.5 * scale, -26.5 * scale);
+                ctx.stroke();
+                
+                // Boca (sonrisa de éxito)
+                ctx.strokeStyle = '#d4a574';
+                ctx.lineWidth = 0.5 * scale;
+                ctx.beginPath();
+                ctx.arc(0, -22 * scale, 2 * scale, 0.1, Math.PI - 0.1);
+                ctx.stroke();
+                
+                // Pelo rubio (desordenado por el aterrizaje)
+                ctx.fillStyle = '#d4a017';
+                ctx.beginPath();
+                ctx.arc(0, -27 * scale, 6 * scale, Math.PI, 0);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(-3 * scale, -26 * scale, 3.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(3 * scale, -26 * scale, 3.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            ctx.restore();
+        }
+        
+        // Dibujar escena completa
+        function drawScene(progress) {
+            // Limpiar canvas
+            const gradient = ctx2d.createLinearGradient(0, 0, 0, canvas2d.height);
+            gradient.addColorStop(0, '#87ceeb');
+            gradient.addColorStop(0.6, '#e0f6ff');
+            gradient.addColorStop(1, '#90ee90');
+            ctx2d.fillStyle = gradient;
+            ctx2d.fillRect(0, 0, canvas2d.width, canvas2d.height);
+            
+            // Dibujar nubes
+            ctx2d.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            for (let i = 0; i < 5; i++) {
+                const x = (i * 200 + animTime * 10) % canvas2d.width;
+                ctx2d.beginPath();
+                ctx2d.ellipse(x, 80 + i * 30, 40, 20, 0, 0, Math.PI * 2);
+                ctx2d.fill();
+            }
+            
+            // Dibujar pista de atletismo
+            ctx2d.fillStyle = '#e74c3c';
+            const runwayY = worldToCanvasY(0);
+            ctx2d.fillRect(0, runwayY - 10, worldToCanvasX(60), 10);
+            
+            // Líneas blancas de la pista
+            ctx2d.fillStyle = '#ffffff';
+            for (let i = 0; i < 15; i++) {
+                ctx2d.fillRect(worldToCanvasX(i * 5), runwayY - 10, worldToCanvasX(1.5), 5);
+            }
+            
+            // Dibujar césped
+            ctx2d.fillStyle = '#228b22';
+            ctx2d.fillRect(0, runwayY, canvas2d.width, canvas2d.height - runwayY);
+            
+            // Patrón de césped
+            ctx2d.strokeStyle = 'rgba(34, 139, 34, 0.3)';
+            ctx2d.lineWidth = 1;
+            for (let i = 0; i < 20; i++) {
+                ctx2d.beginPath();
+                ctx2d.moveTo(i * 50, runwayY);
+                ctx2d.lineTo(i * 50, canvas2d.height);
+                ctx2d.stroke();
+            }
+            
+            // Dibujar postes de salto
+            const poleX = worldToCanvasX(55);
+            ctx2d.fillStyle = '#7f8c8d';
+            ctx2d.fillRect(poleX - 5, worldToCanvasY(7), 10, 100);
+            ctx2d.fillRect(poleX + 70, worldToCanvasY(7), 10, 100);
+            
+            // Dibujar barra a 6.30m
+            ctx2d.strokeStyle = '#e74c3c';
+            ctx2d.lineWidth = 4;
+            ctx2d.beginPath();
+            ctx2d.moveTo(poleX, worldToCanvasY(6.3));
+            ctx2d.lineTo(poleX + 85, worldToCanvasY(6.3));
+            ctx2d.stroke();
+            
+            // Etiqueta de altura
+            ctx2d.fillStyle = '#ffffff';
+            ctx2d.fillRect(poleX - 60, worldToCanvasY(6.3) - 15, 50, 25);
+            ctx2d.fillStyle = '#e74c3c';
+            ctx2d.font = 'bold 14px Arial';
+            ctx2d.fillText('6.30m', poleX - 55, worldToCanvasY(6.3) + 2);
+            
+            // Dibujar colchoneta
+            ctx2d.fillStyle = '#3498db';
+            ctx2d.fillRect(poleX + 20, worldToCanvasY(1.2), 90, 40);
+            ctx2d.strokeStyle = '#2c3e50';
+            ctx2d.lineWidth = 3;
+            ctx2d.strokeRect(poleX + 20, worldToCanvasY(1.2), 90, 40);
+            
+            // Calcular posición del atleta según la fase
+            let athleteX = 0;
+            let athleteY = 1.8;
+            let phase = 'run';
+            let animProgress = 0;
+            let currentTime = 0;
+            let displayPhase = 'Carrera';
+            
+            if (progress < runDuration / totalAnimDuration) {
+                // Fase de carrera
+                phase = 'run';
+                animProgress = progress / (runDuration / totalAnimDuration);
+                athleteX = 5 + animProgress * 50;
+                athleteY = 1.8;
+                currentTime = 0;
+                displayPhase = '🏃 Carrera';
+                parabolaDrawn = false; // Reset al inicio
+                
+            } else if (progress < (runDuration + flightDuration) / totalAnimDuration) {
+                // Fase de vuelo (sigue la parábola)
+                phase = 'flight';
+                const flightProgress = (progress - runDuration / totalAnimDuration) / (flightDuration / totalAnimDuration);
+                animProgress = flightProgress;
+                currentTime = flightProgress * 2.17;
+                athleteX = 55 + flightProgress * 10;
+                athleteY = heightFunc(currentTime);
+                displayPhase = '🦅 Vuelo Parabólico';
+                parabolaDrawn = true; // Marcar que se dibujó
+                
+            } else if (progress < (runDuration + flightDuration + landDuration) / totalAnimDuration) {
+                // Fase de aterrizaje (mejorada)
+                phase = 'land';
+                const landProgress = (progress - (runDuration + flightDuration) / totalAnimDuration) / (landDuration / totalAnimDuration);
+                animProgress = landProgress;
+                athleteX = 65;
+                
+                // Caída suave con rebote y desaparición gradual
+                if (landProgress < 0.3) {
+                    // Caída inicial
+                    athleteY = 1.5 - landProgress * 3;
+                } else if (landProgress < 0.5) {
+                    // Primer rebote
+                    const bounceProgress = (landProgress - 0.3) / 0.2;
+                    athleteY = 0.6 + Math.sin(bounceProgress * Math.PI) * 0.4;
+                } else if (landProgress < 0.7) {
+                    // Asentamiento final
+                    athleteY = 0.6 - (landProgress - 0.5) * 0.3;
+                } else {
+                    // Desaparición (atleta se queda en colchoneta pero invisible)
+                    athleteY = 0.3;
+                }
+                
+                currentTime = 2.17;
+                displayPhase = landProgress < 0.7 ? '🎯 Aterrizaje' : '✅ ¡Récord!';
+                // Mantener parábola visible
+                
+            } else {
+                // Reset (atleta vuelve al inicio invisiblemente)
+                athleteX = 5;
+                athleteY = 1.8;
+                phase = 'run';
+                animProgress = 0;
+                currentTime = 0;
+                displayPhase = '🔄 Reiniciando...';
+                parabolaDrawn = false; // Limpiar parábola en reset
+            }
+            
+            // DIBUJAR LA PARÁBOLA COMPLETA (visible durante y después del vuelo)
+            if (parabolaDrawn && phase !== 'run') {
+                ctx2d.strokeStyle = '#00ffff';
+                ctx2d.lineWidth = 3;
+                ctx2d.setLineDash([8, 4]);
+                ctx2d.beginPath();
+                
+                let firstPoint = true;
+                for (let t = 0; t <= 2.17; t += 0.02) {
+                    const h = heightFunc(t);
+                    const x = 55 + (t / 2.17) * 10;
+                    const canvasX = worldToCanvasX(x);
+                    const canvasY = worldToCanvasY(h);
+                    
+                    if (firstPoint) {
+                        ctx2d.moveTo(canvasX, canvasY);
+                        firstPoint = false;
+                    } else {
+                        ctx2d.lineTo(canvasX, canvasY);
+                    }
+                }
+                ctx2d.stroke();
+                ctx2d.setLineDash([]);
+                
+                // Dibujar puntos clave de la parábola
+                const keyPoints = [
+                    { t: 0, label: 'Inicio', color: '#2ecc71' },
+                    { t: 1.0, label: 'Vértice\n6.70m', color: '#e74c3c' },
+                    { t: 2.17, label: 'Aterrizaje', color: '#9b59b6' }
+                ];
+                
+                keyPoints.forEach(point => {
+                    const h = heightFunc(point.t);
+                    const x = 55 + (point.t / 2.17) * 10;
+                    const canvasX = worldToCanvasX(x);
+                    const canvasY = worldToCanvasY(h);
+                    
+                    ctx2d.fillStyle = point.color;
+                    ctx2d.beginPath();
+                    ctx2d.arc(canvasX, canvasY, 6, 0, Math.PI * 2);
+                    ctx2d.fill();
+                    ctx2d.strokeStyle = '#ffffff';
+                    ctx2d.lineWidth = 2;
+                    ctx2d.stroke();
+                    
+                    ctx2d.fillStyle = '#ffffff';
+                    ctx2d.font = 'bold 11px Arial';
+                    ctx2d.textAlign = 'center';
+                    const lines = point.label.split('\n');
+                    lines.forEach((line, i) => {
+                        ctx2d.fillText(line, canvasX, canvasY - 15 - i * 12);
+                    });
+                });
+                
+                // Mostrar ecuación de la parábola
+                ctx2d.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                ctx2d.fillRect(canvas2d.width - 280, 10, 270, 40);
+                ctx2d.fillStyle = '#00ffff';
+                ctx2d.font = 'bold 16px Arial';
+                ctx2d.textAlign = 'left';
+                ctx2d.fillText('h(t) = -4.9t² + 9.8t + 1.8', canvas2d.width - 270, 35);
+            }
+            
+            // Dibujar el atleta solo si no está en fase de reset o desaparecido
+            if (progress < (runDuration + flightDuration + landDuration) / totalAnimDuration) {
+                // Desaparecer cuando termina la parábola
+                let showAthlete = true;
+                if (phase === 'land') {
+                    // Desaparece inmediatamente al terminar la parábola
+                    showAthlete = false;
+                }
+                
+                if (showAthlete) {
+                    drawAthlete(ctx2d, athleteX, athleteY, phase, animProgress);
+                }
+                
+                // Dibujar estela durante el vuelo
+                if (phase === 'flight') {
+                    ctx2d.fillStyle = 'rgba(79, 195, 247, 0.3)';
+                    for (let i = 0; i < 5; i++) {
+                        const trailT = currentTime - i * 0.1;
+                        if (trailT >= 0) {
+                            const trailH = heightFunc(trailT);
+                            const trailX = 55 + (trailT / 2.17) * 10;
+                            ctx2d.beginPath();
+                            ctx2d.arc(worldToCanvasX(trailX), worldToCanvasY(trailH), 3 - i * 0.5, 0, Math.PI * 2);
+                            ctx2d.fill();
+                        }
+                    }
+                }
+            }
+            
+            // Actualizar displays
+            const velocity = currentTime > 0 ? velocityFunc(currentTime) : 9.8;
+            document.getElementById('timeDisplay').textContent = currentTime.toFixed(2) + 's';
+            document.getElementById('heightDisplay').textContent = athleteY.toFixed(2) + 'm';
+            document.getElementById('speedDisplay').textContent = Math.abs(velocity).toFixed(1) + ' m/s';
+            document.getElementById('phaseDisplay').textContent = displayPhase;
+        }
+        
+        // Loop de animación
+        function animate2D() {
+            animTime += 0.016;
+            const progress = (animTime % totalAnimDuration) / totalAnimDuration;
+            
+            drawScene(progress);
+            requestAnimationFrame(animate2D);
+        }
+        
+        animate2D();
+        
+        // ==================== GRÁFICA 2D ====================
+        const canvas = document.getElementById('trajectoryCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Ajustar tamaño del canvas
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        // Configuración
+        const width = canvas.width;
+        const height = canvas.height;
+        const padding = 60;
+        
+        // Escala
+        const maxT = 2.5;
+        const maxH = 7;
+        const scaleX = (width - 2 * padding) / maxT;
+        const scaleY = (height - 2 * padding) / maxH;
+        
+        // Función cuadrática
+        function h(t) {
+            return -4.9 * t * t + 9.8 * t + 1.8;
+        }
+        
+        // Convertir coordenadas
+        function toCanvasX(t) {
+            return padding + t * scaleX;
+        }
+        
+        function toCanvasY(h) {
+            return height - padding - h * scaleY;
+        }
+        
+        // Dibujar ejes
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padding, padding);
+        ctx.lineTo(padding, height - padding);
+        ctx.lineTo(width - padding, height - padding);
+        ctx.stroke();
+        
+        // Etiquetas de ejes
+        ctx.fillStyle = '#333';
+        ctx.font = '14px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Tiempo (segundos)', width / 2, height - 20);
+        
+        ctx.save();
+        ctx.translate(20, height / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Altura (metros)', 0, 0);
+        ctx.restore();
+        
+        // Dibujar marcas en eje X
+        for (let t = 0; t <= maxT; t += 0.5) {
+            const x = toCanvasX(t);
+            ctx.beginPath();
+            ctx.moveTo(x, height - padding);
+            ctx.lineTo(x, height - padding + 5);
+            ctx.stroke();
+            ctx.fillText(t.toFixed(1), x, height - padding + 20);
+        }
+        
+        // Dibujar marcas en eje Y
+        for (let y = 0; y <= maxH; y += 1) {
+            const yPos = toCanvasY(y);
+            ctx.beginPath();
+            ctx.moveTo(padding, yPos);
+            ctx.lineTo(padding - 5, yPos);
+            ctx.stroke();
+            ctx.textAlign = 'right';
+            ctx.fillText(y.toFixed(0), padding - 10, yPos + 5);
+        }
+        
+        // Dibujar la parábola
+        ctx.strokeStyle = '#4fc3f7';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        
+        let firstPoint = true;
+        for (let t = 0; t <= 2.17; t += 0.01) {
+            const height = h(t);
+            const x = toCanvasX(t);
+            const y = toCanvasY(height);
+            
+            if (firstPoint) {
+                ctx.moveTo(x, y);
+                firstPoint = false;
+            } else {
+                ctx.lineTo(x, y);
+            }
+        }
+        ctx.stroke();
+        
+        // Marcar puntos importantes
+        function drawPoint(t, h, label, color) {
+            const x = toCanvasX(t);
+            const y = toCanvasY(h);
+            
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            ctx.fillStyle = '#333';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, x, y - 15);
+        }
+        
+        // Punto inicial (0, 1.8)
+        drawPoint(0, 1.8, 'Inicio (0, 1.8)', '#2ecc71');
+        
+        // Vértice (1.0, 6.70)
+        drawPoint(1.0, 6.70, 'Vértice (1.0, 6.70)', '#e74c3c');
+        
+        // Barra (0.92, 6.30)
+        drawPoint(0.92, 6.30, 'Barra (0.92, 6.30)', '#f39c12');
+        
+        // Aterrizaje (2.17, 0)
+        drawPoint(2.17, 0, 'Aterrizaje (2.17, 0)', '#9b59b6');
+        
+        // Línea de la barra
+        ctx.strokeStyle = '#e74c3c';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(padding, toCanvasY(6.30));
+        ctx.lineTo(toCanvasX(2.17), toCanvasY(6.30));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        
+        ctx.fillStyle = '#e74c3c';
+        ctx.font = 'bold 12px Arial';
+        ctx.textAlign = 'left';
+        ctx.fillText('6.30m (Récord)', toCanvasX(2.2), toCanvasY(6.30) + 5);
+        
+        // Título de la gráfica
+        ctx.fillStyle = '#333';
+        ctx.font = 'bold 18px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Trayectoria Parabólica: h(t) = -4.9t² + 9.8t + 1.8', width / 2, 30);
+        
+        // Animación al hacer scroll
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
